@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FishWind - Previsão para Pesca</title>
+    <style>
+        body { font-family: sans-serif; background: #1a1a2e; color: white; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: auto; }
+        .card { background: #16213e; border-radius: 15px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .status-bom { color: #4ee44e; font-weight: bold; }
+        .status-ruim { color: #ff4b2b; font-weight: bold; }
+        #map-container { width: 100%; height: 400px; background: #0f3460; border-radius: 10px; position: relative; overflow: hidden; }
+        .controls { margin-top: 10px; display: flex; gap: 10px; align-items: center; }
+        input[type="range"] { cursor: pointer; }
+        .forecast-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 15px; }
+        .day { background: #0f3460; padding: 10px; border-radius: 8px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🎣 FishWind - Monitor de Vento</h2>
+
+    <!-- Painel de Decisão -->
+    <div class="card" id="painel-decisao">
+        <h3>Condição Atual</h3>
+        <p id="vento-atual">Carregando vento...</p>
+        <div id="aviso-pesca"></div>
+    </div>
+
+    <!-- Visualizador de Vento/Satélite -->
+    <div class="card">
+        <h3>Mapa de Satélite e Rajadas</h3>
+        <div id="map-container">
+            <!-- Aqui entraria o iframe do Windy ou Leaflet.js -->
+            <div style="padding: 100px 20px; text-align: center; color: #888;">
+                [Simulação do Mapa de Partículas Dinâmicas]
+            </div>
+        </div>
+        
+        <div class="controls">
+            <label>Tamanho das Rajadas (Pontinhos):</label>
+            <input type="range" id="particleSize" min="2" max="20" value="10">
+        </div>
+    </div>
+
+    <!-- Previsão 3 Dias -->
+    <div class="card">
+        <h3>Previsão para os Próximos 3 Dias</h3>
+        <div class="forecast-grid">
+            <div class="day"><h4>Amanhã</h4><p id="d1">-- km/h</p></div>
+            <div class="day"><h4>Depois</h4><p id="d2">-- km/h</p></div>
+            <div class="day"><h4>3º Dia</h4><p id="d3">-- km/h</p></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Configurações de Pesca
+    const VENTO_MIN = 3;
+    const VENTO_MAX = 18;
+
+    // Simulação de dados (Em um app real, você usaria fetch() em uma API)
+    const dadosVento = {
+        atual: 12,
+        amanha: 15,
+        depois: 22,
+        terceiro: 10
+    };
+
+    function atualizarInterface() {
+        const pVento = document.getElementById('vento-atual');
+        const pAviso = document.getElementById('aviso-pesca');
+        
+        pVento.innerText = `Vento agora: ${dadosVento.atual} km/h`;
+
+        // Lógica de Alerta
+        if (dadosVento.atual >= VENTO_MIN && dadosVento.atual <= VENTO_MAX) {
+            pAviso.innerHTML = `<span class="status-bom">✅ Ótimo para ir pro mar! Vento favorável.</span>`;
+        } else {
+            pAviso.innerHTML = `<span class="status-ruim">⚠️ Atenção: Vento fora do ideal (${dadosVento.atual} km/h).</span>`;
+        }
+
+        // Previsão 3 dias
+        document.getElementById('d1').innerText = `${dadosVento.amanha} km/h`;
+        document.getElementById('d2').innerText = `${dadosVento.depois} km/h`;
+        document.getElementById('d3').innerText = `${dadosVento.terceiro} km/h`;
+    }
+
+    // Controle do tamanho dos "pontinhos" (Simulado no console)
+    document.getElementById('particleSize').addEventListener('input', (e) => {
+        console.log("Ajustando tamanho das partículas de vento para: " + e.target.value);
+        // Aqui você alteraria a largura da linha no Canvas do mapa
+    });
+
+    atualizarInterface();
+</script>
+
+</body>
+</html>
